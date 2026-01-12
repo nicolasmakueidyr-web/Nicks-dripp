@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nicks Drip | Login</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(120deg, #000, #111, #1a1a1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.login {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    width: 320px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.8);
+}
+
+.login h1 {
+    margin-bottom: 5px;
+}
+
+.login p {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.login input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+}
+
+.login button {
+    width: 100%;
+    padding: 12px;
+    background: #00ff99;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login button:hover {
+    background: #00cc77;
+}
+
+.erro {
+    color: red;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+    <h1>Nicks Drip</h1>
+    <p>Streetwear Store</p>
+
+    <input id="user" placeholder="Usuário">
+    <input id="pass" type="password" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+    <p class="erro" id="erro">Login inválido</p>
+</div>
+
+<script>
+function login() {
+    if (user.value && pass.value) {
+        window.location.href = "loja.html";
+    } else {
+        erro.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

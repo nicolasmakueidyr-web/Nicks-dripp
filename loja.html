@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nicks Drip | Loja</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f0f0f;
+    color: white;
+}
+
+header {
+    padding: 20px;
+    background: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: #00ff99;
+    text-decoration: none;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #151515;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+}
+
+.card button {
+    background: #00ff99;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Nicks Drip</h2>
+    <a href="carrinho.html">🛒 Carrinho</a>
+</header>
+
+<div class="produtos">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="">
+        <h3>Camiseta Drip</h3>
+        <p>R$ 99,90</p>
+        <button onclick="add('Camiseta Drip', 99.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="">
+        <h3>Moletom Oversized</h3>
+        <p>R$ 179,90</p>
+        <button onclick="add('Moletom Oversized', 179.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1593032465171-8e1f90c7351b" alt="">
+        <h3>Boné Street</h3>
+        <p>R$ 69,90</p>
+        <button onclick="add('Boné Street', 69.90)">Adicionar</button>
+    </div>
+</div>
+
+<script>
+function add(nome, preco) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    carrinho.push({nome, preco});
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    alert("Produto adicionado!");
+}
+</script>
+
+</body>
+</html>

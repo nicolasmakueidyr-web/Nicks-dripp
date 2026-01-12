@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nicks Drip | Carrinho</title>
+
+<style>
+body {
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+.item {
+    background: #151515;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.total {
+    font-size: 20px;
+    margin-top: 20px;
+    color: #00ff99;
+}
+
+button {
+    background: red;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Carrinho</h1>
+<div id="lista"></div>
+<p class="total" id="total"></p>
+
+<button onclick="limpar()">Limpar carrinho</button>
+
+<script>
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+let lista = document.getElementById("lista");
+let total = 0;
+
+carrinho.forEach(p => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerText = `${p.nome} - R$ ${p.preco.toFixed(2)}`;
+    lista.appendChild(div);
+    total += p.preco;
+});
+
+document.getElementById("total").innerText =
+    "Total: R$ " + total.toFixed(2);
+
+function limpar() {
+    localStorage.removeItem("carrinho");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
